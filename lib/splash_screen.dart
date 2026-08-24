@@ -1,8 +1,6 @@
-import 'dart:async';
 import 'package:flutter/material.dart';
-import 'onboarding_screen.dart';
-import 'dart:async';
-import 'core/services/local_storage_service.dart';
+import 'package:study_mate/core/services/auth_service.dart';
+
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
@@ -12,48 +10,31 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen> {
   @override
-  Future<void> checkOnboarding() async {
-
-  bool isSeen =
-      await LocalStorageService().isOnboardingSeen();
-
-  await Future.delayed(
-    const Duration(seconds: 2),
-  );
-
-  if (!mounted) return;
-
-  if (isSeen) {
-    Navigator.pushReplacementNamed(
-      context,
-      '/login',
-    );
-  } else {
-    Navigator.pushReplacementNamed(
-      context,
-      '/onboarding',
-    );
-  }
-}
-
   void initState() {
     super.initState();
-      checkOnboarding();
-    Timer(const Duration(seconds: 5), () {
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(
-          builder: (context) => const OnboardingScreen(),
-        ),
-      );
-    });
+    _checkOnboarding();
   }
 
+  Future<void> _checkOnboarding() async {
+    await Future.delayed(const Duration(seconds: 2));
 
+    if (!mounted) return;
+
+    final auth = AuthService.instance;
+
+    if (!mounted) return;
+
+    final route = !auth.onboardingSeen
+        ? '/onboarding'
+        : auth.isLoggedIn
+        ? '/main'
+        : '/login';
+    Navigator.pushReplacementNamed(context, route);
+  }
 
   @override
   Widget build(BuildContext context) {
-   return Scaffold(
+    return Scaffold(
       body: SizedBox(
         width: double.infinity,
         height: double.infinity,

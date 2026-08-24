@@ -1,17 +1,13 @@
-import 'package:shared_preferences/shared_preferences.dart';
+import 'auth_service.dart';
 
 class LocalStorageService {
   static const String onboardingKey = 'onboarding_seen';
 
   Future<void> saveOnboardingSeen() async {
-    final prefs = await SharedPreferences.getInstance();
-
-    await prefs.setBool(onboardingKey, true);
+    await AuthService.instance.markOnboardingSeen();
   }
 
   Future<bool> isOnboardingSeen() async {
-    final prefs = await SharedPreferences.getInstance();
-
-    return prefs.getBool(onboardingKey) ?? false;
+    return AuthService.instance.onboardingSeen;
   }
 }

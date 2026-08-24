@@ -5,26 +5,22 @@
 // gestures. You can also use WidgetTester to find child widgets in the widget
 // tree, read text, and verify that the values of widget properties are correct.
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:study_mate/main.dart';
+import 'package:study_mate/features/onboarding/presentation/cubit/onboarding_cubit.dart';
+import 'package:study_mate/features/onboarding/presentation/cubit/onboarding_state.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  test('OnboardingCubit exposes page navigation and completion flow', () {
+    final cubit = OnboardingCubit();
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(cubit.state, isA<OnboardingInitial>());
+    expect(cubit.pages.length, 3);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    cubit.nextPage();
+    expect(cubit.state, isA<OnboardingPageChanged>());
+    expect((cubit.state as OnboardingPageChanged).currentPage, 1);
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    cubit.completeOnboarding();
+    expect(cubit.state, isA<OnboardingCompleted>());
   });
 }

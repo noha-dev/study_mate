@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:study_mate/core/services/local_storage_service.dart';
+import 'package:study_mate/core/services/auth_service.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -66,10 +66,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Image.asset(
-                          pages[index]["image"]!,
-                          height: 280,
-                        ),
+                        Image.asset(pages[index]["image"]!, height: 280),
 
                         const SizedBox(height: 40),
 
@@ -128,14 +125,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       height: 55,
                       child: ElevatedButton(
                         onPressed: () async {
+                          await AuthService.instance.markOnboardingSeen();
 
-                          await LocalStorageService()
-                              .saveOnboardingSeen();
-
-                          Navigator.pushReplacementNamed(
-                            context,
-                            '/login',
-                          );
+                          Navigator.pushReplacementNamed(context, '/login');
                         },
                         child: const Text(
                           "Get Started",
